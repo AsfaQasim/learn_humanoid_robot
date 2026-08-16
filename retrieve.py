@@ -32,6 +32,8 @@ def main():
     if args.verbose:
         print("Verbose mode enabled")
 
+    retriever = None
+
     try:
         # Validate configuration
         if not Config.validate():
@@ -118,7 +120,8 @@ def main():
     finally:
         # Close any resources
         try:
-            retriever.close()
+            if retriever is not None:
+                retriever.close()
         except:
             pass  # Ignore errors during cleanup
 
